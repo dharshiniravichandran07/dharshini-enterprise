@@ -1,0 +1,255 @@
+nav {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #93c5fd;
+}
+.status-received {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.status-review {
+    color: #ea580c;
+    font-weight: bold;
+}
+
+.status-selected {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.status-rejected {
+    color: #dc2626;
+    font-weight: bold;
+}
+.container p .status-received {
+    color: #2563eb;
+}
+
+.container p .status-review {
+    color: #ea580c;
+}
+
+.container p .status-selected {
+    color: #16a34a;
+}
+
+.container p .status-rejected {
+    color: #dc2626;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+}
+
+header {
+    background: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+header p {
+    margin-top: 10px;
+}
+
+.container {
+    background: white;
+    width: 60%;
+    margin: 60px auto;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.container h2 {
+    margin-bottom: 20px;
+}
+
+.container p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+footer {
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+/* ADMIN DASHBOARD */
+
+.admin-section {
+    background: #f8fafc;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+}
+
+.admin-section h3 {
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+.admin-section input,
+.admin-section select {
+    padding: 12px;
+    margin: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    width: 220px;
+}
+
+.admin-section button {
+    padding: 12px 22px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.admin-section button:hover {
+    background: #6d28d9;
+}
+
+.table-section {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #1e293b;
+    color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+    background: #f1f5f9;
+}
+/* ADMIN DASHBOARD RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: 95%;
+        margin: 25px auto;
+        padding: 20px;
+    }
+
+    .admin-section input,
+    .admin-section select {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .admin-section button {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .table-section {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}
+/* DASHBOARD SUMMARY CARDS */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: #f1f5f9;
+    padding: 25px 15px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #475569;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #7c3aed;
+}
+
+@media screen and (max-width: 768px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

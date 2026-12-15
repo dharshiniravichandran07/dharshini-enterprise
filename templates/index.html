@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Status | Dharshini Enterprise</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Dharshini Enterprise</h1>
+    <p>Job Application Status Portal</p>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/register">Register Application</a>
+    </nav>
+</header>
+
+<main>
+    <section class="container">
+        <h2>Check Your Application Status</h2>
+        <p>Enter your Application ID to check your status.</p>
+
+        <form id="statusForm">
+            <input type="text" id="applicationId"
+                   placeholder="Enter Application ID" required>
+            <button type="submit">Check Status</button>
+        </form>
+
+        <div id="result"></div>
+        <br>
+
+        <a href="/register">
+            <button type="button">Register Application</button>
+        </a>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Dharshini Enterprise. All Rights Reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
