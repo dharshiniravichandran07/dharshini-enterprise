@@ -1,14 +1,18 @@
-
 from flask import Flask, render_template, jsonify, request
 import sqlite3
+import os
 
 app = Flask(__name__)
+
+# DATABASE PATH
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE = os.path.join(BASE_DIR, "database.db")
 
 
 # CREATE DATABASE
 def create_database():
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -21,26 +25,30 @@ def create_database():
         )
     """)
 
-    # ADD DOB COLUMN TO EXISTING DATABASE
-    columns = [column[1] for column in cursor.execute(
-        "PRAGMA table_info(applications)"
-    ).fetchall()]
+    # CHECK DOB COLUMN
+    columns = [
+        column[1] for column in cursor.execute(
+            "PRAGMA table_info(applications)"
+        ).fetchall()
+    ]
 
     if "date_of_birth" not in columns:
+
         cursor.execute("""
             ALTER TABLE applications
             ADD COLUMN date_of_birth TEXT
         """)
 
+    # DEFAULT APPLICATION
     cursor.execute("""
         INSERT OR IGNORE INTO applications
         (application_id, applicant_name, job_role, status)
         VALUES (?, ?, ?, ?)
     """, (
-        'APP001',
-        'Dharshini',
-        'Web Developer',
-        'Application Received'
+        "APP001",
+        "Dharshini",
+        "Web Developer",
+        "Application Received"
     ))
 
     conn.commit()
@@ -50,7 +58,7 @@ def create_database():
 # DATABASE CONNECTION
 def get_db_connection():
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
 
     return conn
@@ -64,7 +72,7 @@ def home():
 
 
 # REGISTER PAGE
-@app.route("/register")
+@app.route("/register", methods=["GET"])
 def register():
 
     return render_template("register.html")
@@ -105,10 +113,21 @@ def view_applications():
 @app.route("/register", methods=["POST"])
 def register_application():
 
-    application_id = request.form["application_id"]
-    applicant_name = request.form["applicant_name"]
-    job_role = request.form["job_role"]
-    date_of_birth = request.form["date_of_birth"]
+    application_id = request.form.get("application_id")
+    applicant_name = request.form.get("applicant_name")
+    job_role = request.form.get("job_role")
+    date_of_birth = request.form.get("date_of_birth")
+
+    if not all([
+        application_id,
+        applicant_name,
+        job_role,
+        date_of_birth
+    ]):
+
+        return jsonify({
+            "message": "Please fill all fields!"
+        }), 400
 
     conn = get_db_connection()
 
@@ -116,7 +135,8 @@ def register_application():
 
         conn.execute("""
             INSERT INTO applications
-            (application_id, applicant_name, job_role, date_of_birth, status)
+            (application_id, applicant_name, job_role,
+             date_of_birth, status)
             VALUES (?, ?, ?, ?, ?)
         """, (
             application_id,
@@ -136,7 +156,7 @@ def register_application():
 
         return jsonify({
             "message": "Application ID already exists!"
-        })
+        }), 409
 
     finally:
 
@@ -147,8 +167,21 @@ def register_application():
 @app.route("/update-status", methods=["POST"])
 def update_status():
 
-    application_id = request.form["application_id"]
-    status = request.form["status"]
+    application_id = request.form.get("application_id")
+    status = request.form.get("status")
+
+    allowed_statuses = [
+        "Application Received",
+        "Under Review",
+        "Selected",
+        "Rejected"
+    ]
+
+    if not application_id or status not in allowed_statuses:
+
+        return jsonify({
+            "message": "Invalid application ID or status!"
+        }), 400
 
     conn = get_db_connection()
 
@@ -175,7 +208,7 @@ def update_status():
 
     return jsonify({
         "message": "Application ID not found!"
-    })
+    }), 404
 
 
 # CHECK APPLICATION STATUS
@@ -202,12 +235,18 @@ def check_status(application_id):
 
     return jsonify({
         "message": "Application not found"
-    })
+    }), 404
 
 
-# RUN APPLICATION
+# CREATE DATABASE WHEN APPLICATION STARTS
+create_database()
+
+
+# RUN APPLICATION LOCALLY
 if __name__ == "__main__":
 
-    create_database()
-
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=False
+    )
