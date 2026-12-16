@@ -1,5 +1,5 @@
 Flask
-gunicorn
+
 SQLAlchemy
 psycopg[binary]
 python-dotenv
