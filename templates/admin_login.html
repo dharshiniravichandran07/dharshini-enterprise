@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Dharshini Enterprise</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Dharshini Enterprise</h1>
+    <p>Admin Login</p>
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+</header>
+
+<main>
+    <section class="container">
+        <h2>Admin Login</h2>
+        <p>Enter your admin password to continue.</p>
+
+        <form method="POST" action="/admin-login">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter Admin Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+        </form>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Dharshini Enterprise. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
